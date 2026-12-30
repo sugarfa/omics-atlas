@@ -1,0 +1,99 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>组学图谱 · Omics Atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#14263e;font:16px/1.7 "Segoe UI","Microsoft Yahei",sans-serif}a{color:inherit;text-decoration:none}header{background:white;border-bottom:1px solid #dde4ed}header>div,main{width:min(1210px,92%);margin:auto}.bar,nav,.row,.chips,.logo{display:flex;align-items:center;gap:22px}.bar,.row{justify-content:space-between}.logo{gap:10px;font-weight:750;font-size:21px;white-space:nowrap}.logo svg{width:36px}nav a{line-height:74px;border-bottom:3px solid transparent;color:#455467;white-space:nowrap}nav a.on,nav a:hover{color:#007973;border-color:#059b95}input{background:#f5f7fa;border:1px solid #dde4ed;border-radius:9px;padding:11px;width:195px;font:inherit;font-size:14px}main{padding:30px 0 90px}h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,3vw,40px);line-height:1.35;letter-spacing:-.7px}h2{font-size:23px}h3{font-size:19px}p{color:#526278;margin:8px 0 15px}.hero{position:relative;isolation:isolate;overflow:hidden;padding:40px 4%;background:#091f38;color:white;border-radius:18px}.hero canvas{position:absolute;right:0;top:0;width:61%;height:100%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 44%)}.hero p{color:#d3dfec;max-width:530px;width:55%;margin:14px 0 26px}.meta,small,.tag,.link,.btn,button{font-size:14px}.meta{display:flex;align-items:center;gap:15px;color:#ccdeed;margin-bottom:20px;letter-spacing:.6px}.meta b{color:#6ef1d2;display:flex;gap:8px;align-items:center}.meta b:before{content:"";width:8px;height:8px;border-radius:100%;background:#6ef1d2}.btn,button,.tag{display:inline-block;background:#dff6f2;border-radius:6px;padding:3px 10px;color:#016d65;font-weight:600}.btn{background:#65e5ce;color:#072c39;padding:10px 21px;margin-right:22px;font-size:16px}.btn:hover,button:hover{filter:brightness(.93)}.layout{display:grid;grid-template-columns:1.65fr 1fr;gap:30px}.row{margin:29px 0 15px;gap:8px;flex-wrap:wrap}.link,a:hover{color:#00827a}.hero a:hover{color:#48cbb9}.hero .btn:hover{color:#072c39}.box,article{border:1px solid #dfe6ee;background:white;border-radius:14px;overflow:hidden}.entry{padding:21px;display:flex;gap:20px;align-items:center}.entry+.entry,.watch+.watch{border-top:1px solid #e7ecf1}.entry canvas{width:144px;height:110px;border-radius:9px;flex:none}.entry p,.watch p{margin:4px 0 0;font-size:15px}.entry h3{margin-top:6px}small{color:#5d6e85}.pre{background:#fff0d6;color:#8f5800}.watch{padding:15px 20px;display:block}.watch b{font-size:17px}.watch .tag{float:right}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:17px}article{padding:24px}article h3{margin:10px 0}article .link{margin-right:20px;font-weight:600}.chips{flex-wrap:wrap;gap:10px;margin:20px 0}button{font:inherit;border:1px solid #dae2eb;background:white;color:#44546a;cursor:pointer;padding:6px 15px}button.on{background:#087974;color:white}.detail{max-width:910px;margin:auto}.detail article{margin-top:22px}.flow{background:#102e48;display:flex;gap:12px;padding:26px;border-radius:13px;align-items:center;justify-content:center;color:#fff}.flow span{flex:1;text-align:center;border:1px solid #43858d;padding:12px 5px;background:#163e55;border-radius:8px}.flow i{width:19px;height:2px;background:#64e2cf}.detail h1{margin:15px 0}.detail article p{margin:4px 0 16px}a{overflow-wrap:anywhere}footer{text-align:center;padding:25px;color:#64768a;font-size:14px}
+@media(max-width:1020px){.bar{flex-wrap:wrap;padding-top:14px;gap:0}nav{order:3;width:100%;overflow:auto}nav a{line-height:50px}.layout{grid-template-columns:1fr}.hero canvas{opacity:.72}}
+@media(max-width:640px){.hero{padding:25px 20px 125px}.hero p{width:100%}.hero canvas{height:180px;width:100%;top:auto;bottom:0;mask-image:linear-gradient(transparent,#000)}input{width:145px}.entry{display:block;padding:16px}.entry canvas{width:100%;height:110px;margin-bottom:10px}.flow{flex-direction:column;gap:5px}.flow span{width:100%}.flow i{height:13px;width:2px}.meta{font-size:13px}article{padding:18px}nav{gap:17px}main{padding-top:18px}}
+</style>
+<header><div class="bar"><a class="logo" href="#"><svg viewBox="0 0 40 40" id="mark"></svg>组学图谱</a><nav></nav><input type="search" placeholder="搜索方法、文献、周报" aria-label="全站搜索"></div></header><main></main><footer>OMICS ATLAS　 /　生物信息学知识库　 ·　每周五更新　 ·　<a class="link" href="#weekly">周报归档</a></footer>
+<script>
+const $=s=>document.querySelector(s),main=$('main'),input=$('input'),nav=['首页','组学导航','方法与工具','经典文献','周报归档','持续关注'],paths=['','omics','tools','papers','weekly','track']
+$('#mark').innerHTML=Array.from({length:6},(_,i)=>'<ellipse cx="20" cy="11" rx="5.4" ry="9.3" transform="rotate('+60*i+' 20 20)" fill="'+['#0d3c60','#087a89','#08b2a4'][i%3]+'"/>').join('')
+const db=[
+['空间转录组','Visium HD','组织切片与表达矩阵配准。检查核扩张边界及网格聚合输出。','https://www.10xgenomics.com/support/cn/software/space-ranger/latest/analysis/outputs/segmented-outputs','Spatial transcriptomics · Ståhl 等，Science 2016','10.1126/science.aaf2403'],
+['空间转录组','RCTD','用已注释的单细胞参考估计空间位置的细胞类型组成。参考缺失会影响归属。','https://github.com/dmcable/spacexr','Robust decomposition of cell type mixtures · 2022','10.1038/s41587-021-00830-w'],
+['空间转录组','CellCharter','把表达及空间邻域聚合后识别生态位。须逐切片构图并评估域稳定性。','https://cellcharter.readthedocs.io/','Spatial cell niches and tissue remodeling · 2024','10.1038/s41588-023-01588-4'],
+['空间转录组','Squidpy','从空间坐标构图，量化邻域富集与共现。注意组织空洞和边缘效应。','https://squidpy.readthedocs.io/','Squidpy · Nature Methods 2022','10.1038/s41592-021-01358-2'],
+['空间转录组','Bin2cell','用核图像和 2 µm 表达格点重构细胞，适合与原分割结果做对照。','https://github.com/Teichlab/bin2cell','Bin2cell · Bioinformatics 2024','10.1093/bioinformatics/btae546'],
+['单细胞','scVI','原始计数与批次信息生成潜在表示。组别和批次重合时需保留未整合对照。','https://docs.scvi-tools.org/','Deep generative modeling for single-cell transcriptomics · 2018','10.1038/s41592-018-0229-2'],
+['单细胞','SingleR','利用参考表达谱辅助细胞注释，低置信度标签需要 marker 复核。','https://bioconductor.org/packages/SingleR/','Reference-based analysis of lung fibrosis · 2019','10.1038/s41590-018-0276-y'],
+['基因组','BWA','将短读长 DNA 序列比对到参考基因组，留意重复序列的多重比对。','https://github.com/lh3/bwa','Burrows–Wheeler alignment · 2009','10.1093/bioinformatics/btp324'],
+['转录组','DESeq2','对样本级计数做差异分析，需要足够的独立生物学重复。','https://bioconductor.org/packages/DESeq2/','Moderated estimation of fold change and dispersion · 2014','10.1186/s13059-014-0550-8'],
+['表观组','MACS3','从富集测序比对结果识别峰，按实验类型设置背景和峰宽。','https://macs3-project.github.io/MACS/','Model-based analysis of ChIP-Seq · 2008','10.1186/gb-2008-9-9-r137'],
+['蛋白组','MaxQuant','质谱鉴定与定量，检查肽段和蛋白层面的错误发现率。','https://www.maxquant.org/','MaxQuant · Nature Biotechnology 2008','10.1038/nbt.1511']]
+const portals=[['空间转录组','10x 数据集','https://www.10xgenomics.com/datasets'],['单细胞','CELLxGENE','https://cellxgene.cziscience.com/'],['基因组','Ensembl','https://www.ensembl.org/'],['转录组','GEO','https://www.ncbi.nlm.nih.gov/geo/'],['表观组','ENCODE','https://www.encodeproject.org/'],['蛋白组','PRIDE','https://www.ebi.ac.uk/pride/'],['代谢组','MetaboLights','https://www.ebi.ac.uk/metabolights/']]
+const base=[['Visium HD / CellBin','优先验证','比较细胞边界与 8、16 µm 网格的热点位置。',db[0][3]],['RCTD','优先验证','复核肺泡与间质巨噬细胞的参考标签。',db[1][3]],['CellCharter','优先验证','检查肌肉空间域对样本与参数的依赖。',db[2][3]],['scVI','持续跟踪','评估批次校正后局部结构的保留程度。',db[5][3]],['SingleR · 细胞注释','交叉复核','检查参考集与组织状态的匹配程度。',db[6][3]],['Bin2cell · 组织分割','备选对照','验证多核区域及肺泡薄壁的归属。',db[4][3]],['Squidpy · 空间生态位','优先验证','量化热点附近免疫细胞的局部富集。',db[3][3]]]
+
+let issues=[],track=[],filter='全部'
+const ext=(url,label)=>'<a class="link" target="_blank" rel="noopener noreferrer" href="'+url+'">'+label+'</a>', tag=x=>'<span class="tag '+(x.includes('预印')?'pre':'')+'">'+(x==='预印本'?'预印本 · 未同行评审':x)+'</span>',row=(a,b='',l='')=>'<div class="row"><h2>'+a+'</h2><a class="link" href="#'+l+'">'+b+'</a></div>',grid=x=>'<div class="grid">'+x.join('')+'</div>',box=x=>'<div class="box">'+x.join('')+'</div>',flow=x=>x.length?'<div class="flow">'+x.map(v=>'<span>'+v+'</span>').join('<i></i>')+'</div>':''
+function art(c,k){
+let w=c.width=c.clientWidth*2,h=c.height=c.clientHeight*2,g=c.getContext('2d'),r=73,rand=()=>((r=r*16807%2147483647)/2147483647)
+g.fillStyle=k===2?'#271e4a':'#091f38';g.fillRect(0,0,w,h)
+for(let i=0;i<w*h/28;i++){
+let x=rand(),y=rand(),a=x+.06*Math.sin(y*8+x*5)+.022*Math.sin(y*15),b=y+.17*Math.cos(6*x+y*3)+.036*Math.cos(x*28),z=Math.sin(16*a+4*b)+Math.cos(10*b-3*a)+.23*Math.sin(45*b+21*a)
+if(z<-.96&&rand()>.035)continue
+let color=z<-.78?'#f8cb89':z<-.52?'#f48e70':z<.2?'#786cea':z<.68?'#4897ed':z<1.6?'#1cd3c3':'#a7fff2'
+g.globalAlpha=.34+rand()*.66;g.fillStyle=color;g.beginPath();g.arc(x*w,y*h,(.5+rand()**2*3.4)*(k?.78:1.28),0,7);g.fill()
+}
+if(k===1){g.strokeStyle='#fff6';for(let i=0;i<w;i+=26)g.strokeRect(i,0,26,h);for(let i=0;i<h;i+=26)g.strokeRect(0,i,w,26)}
+}
+const issueCard=v=>'<a class="entry" href="#weekly/'+v.date+'"><div><small>'+v.date+'</small><h3>'+v.title+'</h3><p>'+v.summary+'</p></div></a>'
+const watch=a=>'<a class="watch" target="_blank" rel="noopener" href="'+a[3]+'">'+tag(a[1])+'<b>'+a[0]+'</b><p>'+a[2]+'</p></a>'
+const card=(a,p)=>'<article>'+tag(a[0])+'<h3>'+(p?a[4]:a[1])+'</h3><p>'+(p?a[1]+' · ':'')+a[2]+'</p>'+ext(a[3],'官方资源')+ext('https://doi.org/'+a[5],'原始论文')+'</article>'
+function render(){
+let [path,date]=location.hash.slice(1).split('/'),n=Math.max(0,paths.indexOf(path)),v=issues.find(i=>i.date===date)||issues[0],q=input.value.trim().toLowerCase(),match=a=>JSON.stringify(a).toLowerCase().includes(q)
+$('nav').innerHTML=nav.map((a,i)=>'<a class="'+(n===i&&!q?'on':'')+'" href="#'+paths[i]+'">'+a+'</a>').join('')
+let body=''
+if(q){let x=[...issues.filter(match).map(issueCard),...db.filter(match).map(a=>card(a,false)),...track.filter(match).map(watch),...portals.filter(match).map(a=>'<article>'+ext(a[2],a[0]+' · '+a[1])+'</article>')];body=row('搜索结果 · '+x.length)+(x.length?grid(x):'无匹配内容，请更换关键词。')}
+else if(!n)body='<section class="hero"><canvas aria-hidden="true"></canvas><div class="meta"><b>最新周报</b>'+v.date.replaceAll('-',' / ')+'</div><h1>'+v.title+'</h1><p>'+v.summary+'</p><a class="btn" href="#weekly/'+v.date+'">阅读本期周报</a><a href="#weekly">历史归档</a></section><div class="layout"><section>'+row('本期精选','全部周报','weekly')+box(v.items.length?v.items.map((a,i)=>'<a class="entry" href="#weekly/'+v.date+'/'+i+'"><canvas aria-hidden="true"></canvas><div>'+tag(a[0])+' <small>'+a[2]+'</small><h3>'+a[1]+'</h3><p>'+a[3]+'</p></div></a>'):[issueCard(v)])+'</section><aside>'+row('持续关注','查看全部','track')+box(track.slice(0,5).map(watch))+'</aside></div>'
+else if(n===1)body=row('组学导航')+grid(portals.map(a=>'<article><h3>'+a[0]+'</h3>'+ext(a[2],a[1])+db.filter(b=>b[0]===a[0]).map(b=>ext(b[3],b[1])).join('')+'</article>'))
+else if(n===2||n===3)body=row(nav[n])+'<div class="chips">'+['全部',...new Set(db.map(a=>a[0]))].map(x=>'<button class="'+(filter===x?'on':'')+'">'+x+'</button>').join('')+'</div>'+grid(db.filter(a=>filter==='全部'||a[0]===filter).map(a=>card(a,n===3)))
+else if(n===4&&!date)body=row('周报归档')+box(issues.map(issueCard))
+else if(n===4)body='<div class="detail"><a class="link" href="#weekly">周报归档</a>　'+v.date+'<h1>'+v.title+'</h1><p>'+v.summary+'</p>'+flow(v.steps)+v.items.map((a,i)=>'<article id="paper'+i+'">'+tag(a[0])+'　<small>'+a[2]+'</small><h2>'+a[1]+'</h2>'+['研究进展','适用条件与输入','方法局限','实际应用价值','流程优化建议'].map((b,j)=>'<b>'+b+'</b><p>'+a[j+3]+'</p>').join('')+ext(a[8],'原始来源 · '+a[8].replace('https://doi.org/',''))+'</article>').join('')+'</div>'
+else if(n===5)body=row('持续关注的方法')+box(track.map(watch))
+
+main.innerHTML=body;document.querySelectorAll('canvas').forEach(art);document.querySelectorAll('button').forEach(b=>b.onclick=()=>{filter=b.textContent;render()})
+}
+function route(){input.value='';filter='全部';render();window.scrollTo(0,0);$('#paper'+location.hash.split('/')[2])?.scrollIntoView()}
+window.onhashchange=route;input.oninput=render;document.onclick=e=>{if(e.target.closest('a')?.getAttribute('href')?.startsWith('#')&&input.value){input.value='';setTimeout(route,0)}}
+function start(data){issues=JSON.parse(JSON.stringify(data),(k,v)=>typeof v==='string'?v.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'):v);track=[...new Map([...base,...issues.slice().reverse().flatMap(v=>v.watch)].map(a=>[a[0],a])).values()];route()}
+const weeklyArchive = [
+{
+  "date": "2026-12-25",
+  "title": "空间分辨率提高，结果更可靠吗？",
+  "summary": "从 13 个高分辨率数据集的基准评估出发，检验细胞边界与固定网格下的空间信号能否相互印证。",
+  "steps": [
+    "高分辨率实测",
+    "模拟降采样",
+    "结合组织图像预测",
+    "对照实测表达"
+  ],
+  "items": [
+    [
+      "正式发表",
+      "超分辨率预测的可靠性边界",
+      "Nature Methods · 2026-12-21",
+      "研究以三个平台的 13 个高分辨率数据集模拟低分辨率输入，在统一框架下评估图像辅助的表达重建。",
+      "需要配准的组织图像和低分辨率空间表达。评估预测误差还需要留出的高分辨率实测值。",
+      "模拟降采样无法涵盖所有实验误差。论文评估的是表达预测，不能直接验证 CellBin 边界或巨噬细胞身份。",
+      "可先判断热点是否依赖分割尺度，再决定哪些区域值得做组织学复核。",
+      "在同一组织掩膜内比较分割结果与 8、16 µm 网格。按基因检出率分层，比较相同 ROI 的评分排序及热点重叠。",
+      "https://doi.org/10.1038/s41592-026-03396-0"
+    ],
+    [
+      "预印本",
+      "从 H&E 与匹配的 bulk RNA 预测空间表达",
+      "medRxiv · 2026-12 · v1",
+      "Virtual ST 利用肿瘤组织切片的形态特征，并可结合匹配的整体转录组，预测空间表达模式。",
+      "需要 H&E 图像。应有目标组织的实测空间数据用于独立验证。",
+      "泛癌训练场景与小鼠缺血肌肉、肺组织相差较大。模型可能重现形态相关性，无法据此确认细胞死亡。",
+      "适合作为形态预测的研究对照，跨组织应用前仍需独立验证。",
+      "保持实测矩阵独立。若试用，按整张切片留出验证，并与仅按组织区域赋均值的基线比较。",
+      "https://doi.org/10.64898/2026.12.18.26370668"
+    ]
+  ],
+  "watch": []
+}
+
+];
+start(weeklyArchive)
+</script></html>
