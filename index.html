@@ -229,7 +229,7 @@ const weeklyArchive = [
   {
     "date": "2027-01-01",
     "title": "空间域迁移与生态位验证进入可比较阶段",
-    "summary": "本期核实 2026-12-26 至 2027-01-01 的 3 项正式研究和 2 项 bioRxiv 预印本，重点是跨样本空间域迁移、低分辨率结构增强，以及域分割与功能生态位的区分；未发现 Visium HD、CellBin、RCTD、scVI 或 CellCharter 在窗口内的新正式版本。",
+    "summary": "本期核实 2026-12-26 至 2027-01-01 的 4 项正式研究和 2 项 bioRxiv 预印本，重点是跨样本空间域迁移、低分辨率结构增强，以及域分割与功能生态位的区分，并补充非空间细胞通讯算法加速；未发现 Visium HD、CellBin、RCTD、scVI 或 CellCharter 在窗口内的新正式版本。",
     "steps": [
       "锁定发表日期与版本",
       "用已标注参考或实测高分辨率数据作对照",
@@ -292,6 +292,17 @@ const weeklyArchive = [
         "适合低成本形态预测的研究对照和候选区域筛选，不宜直接用于 CellBin 注释或 RCTD 参考。",
         "限定为假设层，和区域均值基线、实测 ST/IF、细胞组成校准共同评估，报告基因相关、区域排名和不确定性。",
         "https://doi.org/10.64898/2026.12.30.777583"
+      ],
+      [
+        "正式发表（已接收稿）",
+        "CellChatESS：加速常规非空间 CellChat 推断",
+        "Bioinformatics · 2026-12-28 · DOI 10.1093/bioinformatics/btag965",
+        "通过先筛选互作所需基因、缓存 bootstrap 摘要等减少重复计算。作者在 216 次配对测试中报告 CellChat 2.2.0.9001 / CellChatESS 0.2.2 的推断耗时比中位数为 27.48（95% CI 22.31–38.47），所测概率差接近浮点精度，经验 p 值和汇总计数一致。",
+        "单个已预处理的 RNA CellChat 对象；triMean，population.size=FALSE。",
+        "不支持空间距离约束、其他平均方式、群体比例加权或合并对象推断；完整结果张量仍需内存。上述倍数仅为作者的推断步骤测试，并非整个流程的实测加速。",
+        "可为常规 scRNA-seq 细胞类型级通讯提供效率对照；不能代替空间 CellChat。",
+        "先复现公开 PBMC3k 示例，再固定细胞标签、LR 数据库和随机种子，对比概率、p 值、路径汇总、峰值内存和耗时；记录包版本。代码：https://github.com/Blake-Deng/CellChatESS",
+        "https://doi.org/10.1093/bioinformatics/btag965"
       ]
     ]
   },
