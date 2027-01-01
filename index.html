@@ -222,7 +222,76 @@ if(part&&/^\d+$/.test(part))$('#paper'+part)?.scrollIntoView()
 }
 function start(data){issues=data.slice().sort((a,b)=>b.date.localeCompare(a.date));window.onhashchange=route;route()}
 
-const weeklyArchive = [
+Object.assign(P,{"43245065":["stGPTNet: fine-tuning foundation models enables transferable domains in spatial transcriptomics","Bioinformatics","2026"],"43245082":["SEMGC: Structural enhancement with multi-group consistency for spatial transcriptomics","Bioinformatics","2026"]});\nM.unshift(["stGPTNet","空","域识别","结合转录组基础模型与空间图，支持监督式跨样本、跨平台和跨物种空间域迁移","43245065"],["SEMGC","空","域识别","用结构位置增强和多组空间一致性改善低分辨率 spot 的空间域识别","43245082"]);\n\nconst weeklyArchive = [
+  {
+    "date": "2027-01-01",
+    "title": "空间域迁移与生态位验证进入可比较阶段",
+    "summary": "本期核实 2026-12-26 至 2027-01-01 的 3 项正式研究和 2 项 bioRxiv 预印本，重点是跨样本空间域迁移、低分辨率结构增强，以及域分割与功能生态位的区分；未发现 Visium HD、CellBin、RCTD、scVI 或 CellCharter 在窗口内的新正式版本。",
+    "steps": [
+      "锁定发表日期与版本",
+      "用已标注参考或实测高分辨率数据作对照",
+      "比较空间域、细胞标签与功能生态位",
+      "整张切片留出验证",
+      "组织学与独立实验复核"
+    ],
+    "items": [
+      [
+        "正式发表",
+        "stGPTNet：微调基础模型实现可迁移空间域识别",
+        "Bioinformatics · 2026-12-28 · PMID 43245065 · DOI 10.1093/bioinformatics/btag954",
+        "将预训练转录组表示与空间图建模结合，支持监督式空间域识别，并报告跨样本、跨平台及人到鼠的空间注释迁移。",
+        "需要空间表达矩阵、坐标和可靠域或细胞/组织标签；少量标注时才体现主要优势。",
+        "跨物种性能依赖参考、同源基因和组织相似性，监督标签偏差可能被迁移；不能替代组织学验证。",
+        "可作为 scVI+CellCharter 无监督域结果的监督式迁移对照。",
+        "按整张切片留出验证，与 scVI+CellCharter、marker/knn transfer 比较 ARI/NMI、边界一致性和低丰度细胞召回。",
+        "https://doi.org/10.1093/bioinformatics/btag954"
+      ],
+      [
+        "正式发表",
+        "SEMGC：用结构增强与多组一致性改善空间域识别",
+        "Bioinformatics · 2026-12-28 · PMID 43245082 · DOI 10.1093/bioinformatics/btag967",
+        "针对低分辨率 spot，将结构位置增强、谱位置嵌入和多组空间一致性结合，减少固定邻域与表达相似性不足造成的域混淆。",
+        "适用于 spot-based ST 的表达矩阵、坐标和多个空间组/视野，最好有已知区域或 marker 作外部判定。",
+        "细胞级分割、形状不规则或样本结构不对应时，平滑可能扩大边界或制造一致性。",
+        "可作为 Visium/Visium HD 聚合 bin 的域识别对照。",
+        "固定 QC、邻域图和随机种子，与 BayesSpace、GraphST、scVI+CellCharter 比较域稳定性、边界偏移、marker 富集及组织学一致性。",
+        "https://doi.org/10.1093/bioinformatics/btag967"
+      ],
+      [
+        "正式发表",
+        "Benchmarking niche identification via domain segmentation for spatial transcriptomics data",
+        "Genome Biology · 2026-12-30 · DOI 10.1186/s13059-026-04346-x",
+        "以人工注释的单细胞分辨率 CosMx 淋巴结数据为参考，明确空间域的转录同质性与生态位的功能性、谱系互作并不等价。",
+        "需要高质量单细胞级空间数据、组织学/谱系注释和预先定义的生态位标准。",
+        "单一免疫组织不能代表睾丸、肺或肌肉；核心谱系权重会引入先验，域边界不能单独证明信号传递。",
+        "支持把空间域和生态位分开报告，为 CellCharter 自动域数增加功能验证层。",
+        "先生成无监督域数候选，再按区室、谱系共现、配体-受体应答和组织学逐层评分；报告域稳定性与生态位复现率。",
+        "https://doi.org/10.1186/s13059-026-04346-x"
+      ],
+      [
+        "预印本·未经同行评审",
+        "CoreSpan：持久性选择边缘保持共表达模块",
+        "bioRxiv · 2026-12-31 · DOI 10.64898/2026.12.30.777670 · v1",
+        "提出以持久性选择共表达模块并保持空间边缘，减少跨组织边界的平滑相关性被误判为同一模块。",
+        "需要单细胞/空间表达矩阵、坐标或邻接关系和适合模块分析的基因集合。",
+        "v1 预印本，参数、跨平台表现和公平比较尚待同行评审。",
+        "可作空间生态位基因模块的探索性候选，不应直接作为细胞身份或因果通路证据。",
+        "与普通相关模块、空间平滑和 marker 集合比较，并要求在留出切片、不同邻域半径和组织学边界上复现。",
+        "https://doi.org/10.64898/2026.12.30.777670"
+      ],
+      [
+        "预印本·未经同行评审",
+        "Virtual spatial transcriptomics from archived histology：罕见儿科疾病的域外概念验证",
+        "bioRxiv · 2026-12-31 · DOI 10.64898/2026.12.30.777583 · v1",
+        "探索从存档组织学图像预测空间转录组信息，并以域外罕见儿科疾病检验形态到分子预测的可迁移性。",
+        "需要 H&E 图像和训练域可比的配对空间表达；新组织必须保留真实 ST 或单细胞数据做整张切片外部验证。",
+        "形态相关性可能被当作分子证据，域外组织、染色批次和疾病状态会造成校准偏差；不能替代实测表达或细胞分割。",
+        "适合低成本形态预测的研究对照和候选区域筛选，不宜直接用于 CellBin 注释或 RCTD 参考。",
+        "限定为假设层，和区域均值基线、实测 ST/IF、细胞组成校准共同评估，报告基因相关、区域排名和不确定性。",
+        "https://doi.org/10.64898/2026.12.30.777583"
+      ]
+    ]
+  },
   {
     "date": "2026-12-25",
     "title": "空间分辨率提高，结果更可靠吗？",
@@ -258,7 +327,7 @@ const weeklyArchive = [
       ]
     ]
   }
-];
+]
 ;(()=>{
 const storeKey='atlas.shelf.v1', backend='https://github.com/sugarfa/omics-atlas/edit/main/collection.json'
 const types=['正式论文','预印本','公众号推文','分析教程','待核实'],states=['待整理','待读','已读','重点收藏']
